@@ -1,0 +1,99 @@
+/* ProgressBar Component Styles */
+
+.progress-indicator {
+  width: 100%;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.progress-track {
+  width: 100%;
+  height: 40px;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.progress-fill-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+  border-radius: 18px;
+  transition: width 0.5s ease;
+  z-index: -1;
+}
+
+.progress-point {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.progress-point:hover {
+  transform: scale(1.2);
+}
+
+.point-circle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+}
+
+.progress-point.active .point-circle {
+  background: white;
+  border-color: white;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+.point-label {
+  position: absolute;
+  top: 25px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.progress-point:hover .point-label {
+  opacity: 1;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .progress-track {
+    height: 30px;
+    padding: 0 5px;
+  }
+  
+  .point-circle {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .point-label {
+    font-size: 8px;
+    top: 20px;
+  }
+  
+  .progress-point:hover {
+    transform: scale(1.1);
+  }
+}
